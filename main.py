@@ -190,25 +190,39 @@ def formatit(outside, xpower, factors, leftover):
     return result
 
 
+def once():
+    initial = input("Enter the polynomial: ")
+    s = initial.replace(" ","").replace("**","^").replace("-","+-")
+    #Now weve normalized all ambiguiity into a standard form
+
+    li = s.split("+")
+
+    terms = {} #exponent : coeffecient
+    
+    poly = findpolynomial(li, terms)
+    #now poly stores the polynomial in this form
+    #[highestdegreecoeff, .... ,zerodegreecoeff] 
+
+    outside, xpower, reducedpoly = extractstuff(poly)
+    factors, leftover, roots = findlinearfactors(reducedpoly)
+
+    allroots = ["0"] * xpower + roots
+
+    factoredform = formatit(outside, xpower, factors, leftover)
+    print("Factored form:", formatit(outside, xpower, factors, leftover))
+    print("Rational Roots:",", ".join(allroots) if allroots else "None")
+
 #main stuff here
 
-initial = input("Enter the polynomial: ")
-s = initial.replace(" ","").replace("**","^").replace("-","+-")
-#Now weve normalized all ambiguiity into a standard form
-
-li = s.split("+")
-
-terms = {} #exponent : coeffecient
- 
-poly = findpolynomial(li, terms)
-#now poly stores the polynomial in this form
-#[highestdegreecoeff, .... ,zerodegreecoeff] 
-
-outside, xpower, reducedpoly = extractstuff(poly)
-factors, leftover, roots = findlinearfactors(reducedpoly)
-
-allroots = ["0"] * xpower + roots
-
-factoredform = formatit(outside, xpower, factors, leftover)
-print("Factored form:", formatit(outside, xpower, factors, leftover))
-print("Rational Roots:",", ".join(allroots) if allroots else "None")
+def main():
+    print("FACTOR AND FIND ROOTS OF ANY POLYNOMIAL\n\n")
+    once()
+    while True:
+        print()
+        again = input("Try again? (y/n)")
+        if again.strip().lower() in ("y" or "yes"):
+            once()
+        else:
+            break
+    
+main()
