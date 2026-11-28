@@ -132,5 +132,13 @@ poly = findpolynomial(li, terms)
 #now poly stores the polynomial in this form
 #[highestdegreecoeff, .... ,zerodegreecoeff] 
 
-#now we start factoring it
-firstfactored = extractstuff(poly)
+outside, xpower, reducedpoly = extractstuff(poly)
+factors, leftover, roots = findlinearfactors(reducedpoly)
+
+allroots = ["0"] * xpower + roots
+
+print("Outside constant:", outside)
+print("Power of x:",xpower)
+print("Linear Factors (q, -p)", factors)
+print("Leftover unfactored poly:", leftover)
+print("Roots:",allroots)
