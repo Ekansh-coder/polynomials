@@ -56,6 +56,68 @@ def extractstuff(poly):
         xpower += 1
     return outside, xpower, poly
 
+def getdivisors(n):
+    n = abs(n)
+    divs = set()
+    for i in range(1, math.isqrt(n) + 1):
+        if n % i == 0:
+            divs.add(i)
+            divs.add(n//i)
+    return sorted(divs)
+
+def isroot(poly, p, q):
+    #so if this returns true for p, q we know qx-p divides poly
+    n = len(poly)-1
+    total = 0
+    for i in range(len(poly)):
+        total+=poly[i] * (p**(n-i)) * (q**i)
+    return total == 0 
+
+def dividelinear(poly, p, q):
+    quotient = [] 
+    carry = 0
+    for coeff in poly[:-1]:
+        current = coeff+carry
+        val = current//q
+        quotient.append(val)
+        carry = val * p
+    return quotient
+
+def findlinearfactors(poly):
+    factors = [] #(q,-p) represents (qx-p)
+    roots = []
+
+    while len(poly) > 2:
+        ppossible = getdivisors(poly[-1])
+        qpossible = getdivisors(poly[0])
+
+        found = False
+        for pmag in ppossible:
+            for q in qpossible:
+                if math.gcd(pmag, q) != 1:
+                    continue
+                for p in (pmag, -pmag):
+                    if isroot(poly, p, q):
+                        factors.append((q,-p))
+                        roots.append(f"{p}/{q}" if q != 1 else f"{p}")
+                        poly = dividelinear(poly, p, q)
+                        found = True
+                        break
+                if found:
+                    break 
+            if found:
+                break
+        if not found: 
+            break #no rational roots, can not be factored
+
+    if len(poly) == 2:
+        q, negp = poly[0], poly[1]
+        factors.append((q, negp))
+        roots.append(f"{-negp}/{q}" if q != 1 else f"{-negp}")
+        poly = [1]
+
+    return factors, poly, roots #returns factors and roots
+
 #main stuff here
 
 initial = input("Enter the polynomial: ")
