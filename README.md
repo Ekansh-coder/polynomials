@@ -26,3 +26,7 @@ It uses python with only the math library, it can be run on the terminal.
 ```
 python main.py
 ```
+
+### With the .exe (No python required)
+
+1. [Download and run the file!](https://github.com/Ekansh-coder/polynomials/releases/latest)
