@@ -1,8 +1,5 @@
 import math 
 
-
-
-
 def findpolynomial(li, terms):
     for term in li:
         if term == "":
@@ -38,9 +35,26 @@ def findpolynomial(li, terms):
         poly.append(terms.get(deg, 0))
 
     while len(poly) > 1 and poly[0] == 0:
-        poly.pop(0)
+        poly.pop(0) 
 
     return poly
+
+def extractstuff(poly):
+    if poly == [0]:
+        return 0,0,[0]
+    
+    sign = -1 if poly[0] < 0 else 1
+    poly = [c * sign for c in poly]
+
+    commongcd = math.gcd(*poly)
+    poly = [c // commongcd for c in poly]
+    outside = sign * commongcd
+ 
+    xpower = 0
+    while len(poly) > 1 and poly[-1] == 0:
+        poly.pop()
+        xpower += 1
+    return outside, xpower, poly
 
 #main stuff here
 
@@ -54,4 +68,7 @@ terms = {} #exponent : coeffecient
  
 poly = findpolynomial(li, terms)
 #now poly stores the polynomial in this form
-#[highestdegreecoeff, .... ,zerodegreecoeff]
+#[highestdegreecoeff, .... ,zerodegreecoeff] 
+
+#now we start factoring it
+firstfactored = extractstuff(poly)
